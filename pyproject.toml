@@ -1,18 +1,15 @@
 [build-system]
-requires = ["setuptools>=46.0", "wheel"]
+requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "arbdmodel"
+name = "mrCGModel"
 dynamic = ["version"]
 
-# version = "file: arbdmodel/RELEASE-VERSION"
-# version = { attr = "arbdmodel.__version__" }
-
-description = "ARBD simulation interface"
+description = "Coarse-grained model building interface for the ARBD simulation engine"
 readme = {file = "README.md", content-type = "text/markdown"}
 
-authors = [
+authors = [{name = "Pin-Yi Li", email = "pinyili2@illinois.edu"},
  {name = "Christopher Maffeo", email = "cmaffeo2@illinois.edu"},
 ]
 
@@ -35,25 +32,30 @@ dependencies = [
     "pandas>=1.0.0",
     ]
 
+[project.optional-dependencies]
+docs = ["sphinx", "sphinx-book-theme", "sphinx-copybutton"]
 
 [project.urls]
-Homepage = "https://gitlab.engr.illinois.edu/tbgl/tools/arbdmodel"
-Issues = "https://gitlab.engr.illinois.edu/tbgl/tools/arbdmodel/issues"
+Homepage = "https://github.com/aksimentievlab/mrCGModel"
+Issues = "https://github.com/aksimentievlab/mrCGModel/issues"
 
 [project.scripts]
-contact_model = "arbdmodel.contact_model:contact_model"
-
-[tool.setuptools.packages.find]
-where = ["."]
-
-[tool.setuptools.package-data]
-arbdmodel = ["RELEASE-VERSION","resources/*","resources/*/*"]
-
-[tool.setuptools-git-versioning]
-enabled = true
-version_file = "arbdmodel/RELEASE-VERSION"
+contact_model = "mrcgmodel.contact_model:contact_model"
 
 [tool.setuptools]
 ## Package will read some files at runtime, avoid installing as .zip
 zip-safe = false
-# package-dir = {"" = "arbdmodel"} # remap package root
+## Source folder stays arbdmodel/ to match upstream; installed as mrcgmodel.
+## arbdmodel is a deprecated alias of mrcgmodel.
+package-dir = {"mrcgmodel" = "arbdmodel", "arbdmodel" = "compat/arbdmodel"}
+packages = ["mrcgmodel", "arbdmodel"]
+
+[tool.setuptools.dynamic]
+version = {file = "arbdmodel/RELEASE-VERSION"}
+
+[tool.setuptools.package-data]
+mrcgmodel = ["RELEASE-VERSION","resources/*","resources/*/*"]
+
+[tool.setuptools-git-versioning]
+enabled = true
+version_file = "arbdmodel/RELEASE-VERSION"

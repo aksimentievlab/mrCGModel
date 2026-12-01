@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-Documentation generator for the arbdmodel package using sphinx-book-theme.
+Documentation generator for the mrCGModel package using sphinx-book-theme.
 
 This script generates ReStructuredText (RST) documentation files
-from the arbdmodel package's structure and configures Sphinx with
+from the mrcgmodel package's structure and configures Sphinx with
 the sphinx-book-theme for a more modern look and feel.
+
+The package must be installed first: ``pip install -e ".[docs]"``.
 """
 
 import os
@@ -15,55 +17,65 @@ import shutil
 from pathlib import Path
 import subprocess
 
-# Define the package name
-PACKAGE_NAME = "arbdmodel"
+# Define the package name (import name, not the source folder name)
+PACKAGE_NAME = "mrcgmodel"
+PROJECT_TITLE = "mrCGModel"
+REPOSITORY_URL = "https://github.com/aksimentievlab/mrCGModel"
 
 # Configure documentation paths
 DOCS_DIR = Path("docs")
 SOURCE_DIR = DOCS_DIR / "source"
 BUILD_DIR = DOCS_DIR / "build"
 
-# Define the structure of documentation sections and modules
+# Define the structure of documentation sections and modules (names relative to PACKAGE_NAME)
 DOCUMENTATION_STRUCTURE = {
     "Core": [
-        "arbdmodel.core_objects",
-        "arbdmodel.model",
-        "arbdmodel.config",
-        "arbdmodel.utils",
+        "core_objects",
+        "model",
+        "config",
+        "util",
     ],
     "Polymer Modeling": [
-        "arbdmodel.polymer",
-        "arbdmodel.fjc_polymer_model",
-        "arbdmodel.hps_polymer_model",
-        "arbdmodel.kh_polymer_model",
-        "arbdmodel.mpipi_polymer",
-        "arbdmodel.onck_polymer_model",
-        "arbdmodel.sali_polymer_model",
-        "arbdmodel.ssdna_two_bead",
+        "polymer",
+        "fjc_polymer_model",
+        "hps_polymer_model",
+        "kh_polymer_model",
+        "calvados3_polymer_model",
+        "mpipi_polymer_model",
+        "onck_polymer_model",
+        "sali_polymer_model",
+        "ssdna_two_bead",
+        "dry_martini",
     ],
     "RigidBody Models": [
-        "arbdmodel.rb_from_pdb",
-        "arbdmodel.rb_from_mesh",
-        "arbdmodel.rb_from_parametric",
-        "arbdmodel.rb_contact_model",
+        "pdb_processor",
+        "pdb_rigidbody_type",
+        "pdb_rigidbody_parser",
+        "pdb_static_grids",
+        "rb_from_mesh",
+        "mesh_process_surface",
+        "mesh_process_volume",
+        "rb_from_parametric",
+        "rb_contact_model",
+        "rb_vis",
     ],
     "Interaction Potentials": [
-        "arbdmodel.interactions",
-        "arbdmodel.ibi",
+        "interactions",
+        "ibi",
     ],
     "Simulation Engines": [
-        "arbdmodel.engine",
-        "arbdmodel.parmed_bd",
+        "engine",
+        "parmed_bd",
     ],
     "Shape-Based Models": [
-        "arbdmodel.shape_cg",
+        "shape_cg",
     ],
     "Utilities": [
-        "arbdmodel.coords",
-        "arbdmodel.grid",
-        "arbdmodel.logger",
-        "arbdmodel.version",
-        "arbdmodel.binary_manager",
+        "coords",
+        "grid",
+        "logger",
+        "version",
+        "binary_manager",
     ]
 }
 
@@ -132,7 +144,7 @@ def create_section_index(section_name, module_names, output_dir):
     
     # Process each module in the section
     for module_name in module_names:
-        simple_name = create_module_rst(module_name, section_dir)
+        simple_name = create_module_rst(f"{PACKAGE_NAME}.{module_name}", section_dir)
         if simple_name:
             content.append(f"   {simple_name}")
     
@@ -146,11 +158,12 @@ def create_section_index(section_name, module_names, output_dir):
 
 def create_main_index(sections, section_dirs, output_dir):
     """Create the main index.rst file."""
+    title = f"{PROJECT_TITLE} Documentation"
     content = [
-        "ARBD Model Documentation",
-        "=======================",
+        title,
+        "=" * len(title),
         "",
-        "Welcome to the documentation for ARBD Model!",
+        f"Welcome to the documentation for {PROJECT_TITLE}!",
         "",
         "",
         ".. toctree::",
@@ -183,7 +196,7 @@ def create_main_index(sections, section_dirs, output_dir):
 
 def create_conf_py(source_dir):
     """Create the Sphinx configuration file with sphinx-book-theme."""
-    conf_content = """# Configuration file for the Sphinx documentation builder.
+    conf_content = f"""# Configuration file for the Sphinx documentation builder.
 #
 # This file only contains a selection of the most common options. For a full
 # list see the documentation:
@@ -195,15 +208,14 @@ def create_conf_py(source_dir):
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 
-import os
-import sys
-sys.path.insert(0, os.path.abspath('../..'))
+import {PACKAGE_NAME}
 
 # -- Project information -----------------------------------------------------
 
-project = 'ARBD Model'
-copyright = '2025, ARBD Model Team'
-author = 'ARBD Model Team'
+project = '{PROJECT_TITLE}'
+copyright = '2025, {PROJECT_TITLE} Team'
+author = '{PROJECT_TITLE} Team'
+release = {PACKAGE_NAME}.__version__
 
 # -- General configuration ---------------------------------------------------
 
@@ -240,8 +252,8 @@ html_theme = 'sphinx_book_theme'
 html_static_path = ['_static']
 
 # Theme options
-html_theme_options = {
-    "repository_url": "https://github.com/username/arbdmodel",
+html_theme_options = {{
+    "repository_url": "{REPOSITORY_URL}",
     "use_repository_button": True,
     "use_issues_button": True,
     "use_download_button": True,
@@ -249,9 +261,9 @@ html_theme_options = {
     "path_to_docs": "docs",
     "show_navbar_depth": 2,
     "home_page_in_toc": True,
-    "navbar_footer_text": "ARBD Model Documentation",
-    "extra_navbar": "<div>Version: 1.0.0</div>",
-}
+    "navbar_footer_text": "{PROJECT_TITLE} Documentation",
+    "extra_navbar": f"<div>Version: {{release}}</div>",
+}}
 
 # Napoleon settings
 napoleon_google_docstring = True
@@ -268,13 +280,13 @@ napoleon_use_rtype = True
 napoleon_type_aliases = None
 
 # Autodoc settings
-autodoc_default_options = {
+autodoc_default_options = {{
     'members': True,
     'member-order': 'bysource',
     'special-members': '__init__',
     'undoc-members': True,
     'exclude-members': '__weakref__'
-}
+}}
 """
     
     conf_path = source_dir / "conf.py"
@@ -320,6 +332,13 @@ def check_requirements():
         print("\nAfter installing the required packages, run this script again.")
         sys.exit(1)
 
+    try:
+        importlib.import_module(PACKAGE_NAME)
+    except ImportError as e:
+        print(f"Could not import {PACKAGE_NAME}: {e}")
+        print('Install the package first: pip install -e ".[docs]"')
+        sys.exit(1)
+
 def build_docs():
     """Build the documentation using Sphinx."""
     try:
@@ -332,7 +351,7 @@ def build_docs():
         print("Could not find sphinx-build. Make sure Sphinx is installed and in your PATH.")
 
 def main():
-    """Generate documentation for the arbdmodel package using sphinx-book-theme."""
+    """Generate documentation for the mrcgmodel package using sphinx-book-theme."""
     # Check required packages
     check_requirements()
     

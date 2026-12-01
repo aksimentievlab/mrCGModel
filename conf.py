@@ -1,6 +1,6 @@
 # Import the package to document:
-import arbdmodel
+import mrcgmodel
 
 # Automatically generate documentation pages
 from gendocs import Generator
-Generator().DocumentPackages(arbdmodel)
+Generator().DocumentPackages(mrcgmodel)

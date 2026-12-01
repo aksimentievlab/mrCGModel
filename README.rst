@@ -1,25 +1,17 @@
-arbdmodel
+mrCGModel
 =========
 
-.. image:: https://readthedocs.org/projects/arbdmodel/badge/?version=latest
-   :target: https://arbdmodel.readthedocs.io/en/latest/?badge=latest
-   :alt: Documentation Status
-
-.. image:: https://img.shields.io/pypi/v/arbdmodel.svg
-   :target: https://pypi.org/project/arbdmodel/
-   :alt: PyPI
-
-.. image:: https://travis-ci.org//arbdmodel.svg?branch=master
-   :target: https://travis-ci.org//arbdmodel
-   :alt: Build Status
-
-.. image:: https://img.shields.io/github/stars//arbdmodel.svg?style=social&label=Stars
-   :target: https://github.com//arbdmodel
+.. image:: https://img.shields.io/github/stars/aksimentievlab/mrCGModel.svg?style=social&label=Stars
+   :target: https://github.com/aksimentievlab/mrCGModel
    :alt: GitHub
 
 
-A simple Python package with automatic documentation
+A Python toolkit for building coarse-grained models and writing simulation
+input for the ARBD simulation engine. mrCGModel was previously called
+``arbdmodel``; ``import arbdmodel`` still works as a deprecated alias of
+``mrcgmodel``.
 
+See ``README.md`` for installation, documentation and an example.
 
 
 Credits
