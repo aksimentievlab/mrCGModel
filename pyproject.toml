@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "mrCGModel"
 dynamic = ["version"]
 
-description = "Coarse-grained model building interface for the ARBD simulation engine"
+description = "Multi-resolution coarse-grained model building for the ARBD simulation engine"
 readme = {file = "README.md", content-type = "text/markdown"}
 
 authors = [{name = "Pin-Yi Li", email = "pinyili2@illinois.edu"},

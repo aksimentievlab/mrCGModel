@@ -20,6 +20,7 @@ import subprocess
 # Define the package name (import name, not the source folder name)
 PACKAGE_NAME = "mrcgmodel"
 PROJECT_TITLE = "mrCGModel"
+PROJECT_FULL_NAME = "multi-resolution coarse-grained model"
 REPOSITORY_URL = "https://github.com/aksimentievlab/mrCGModel"
 
 # Configure documentation paths
@@ -163,7 +164,7 @@ def create_main_index(sections, section_dirs, output_dir):
         title,
         "=" * len(title),
         "",
-        f"Welcome to the documentation for {PROJECT_TITLE}!",
+        f"Welcome to the documentation for {PROJECT_TITLE} ({PROJECT_FULL_NAME})!",
         "",
         "",
         ".. toctree::",

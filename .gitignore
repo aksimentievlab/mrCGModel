@@ -5,3 +5,4 @@ __pycache__
 /build
 *.egg-info
 /mrdna/RELEASE-VERSION
+*dev_notes.md

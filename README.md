@@ -1,8 +1,8 @@
 # mrCGModel
 
-A Python toolkit for building coarse-grained models and writing simulation
-input for the ARBD simulation engine. mrCGModel was previously called
-`arbdmodel`.
+mrCGModel (multi-resolution coarse-grained model) is a Python toolkit for
+building coarse-grained models and writing simulation input for the ARBD
+simulation engine. mrCGModel was previously called `arbdmodel`.
 
 mrCGModel builds simulation systems out of point-like particles and rigid
 bodies interacting through bonded, nonbonded and grid potentials. It includes
