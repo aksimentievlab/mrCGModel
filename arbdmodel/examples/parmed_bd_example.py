@@ -1,5 +1,5 @@
 import parmed
-from arbdmodel import ParmedArbd
+from mrcgmodel.parmed_bd import ParmedArbd
 import MDAnalysis as mda
 
 #Example 1: Simple system with default parameters

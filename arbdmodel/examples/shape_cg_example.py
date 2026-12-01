@@ -10,7 +10,7 @@ Copy this and run outside the package directory to avoid import errors.
 import numpy as np
 from pathlib import Path
 
-from arbdmodel.shape_cg import ShapeCGModel
+from mrcgmodel.shape_cg import ShapeCGModel
 
 # List of PDB IDs for proteins to simulate
 pdb_list = ['1ubq', '1brs', '1pgb']  # Example PDBs (ubiquitin, barnase-barstar complex, protein G)

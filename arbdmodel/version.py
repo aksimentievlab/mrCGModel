@@ -44,9 +44,9 @@ _version_file = Path(__file__).parent / "RELEASE-VERSION"
 def check_git_repository():
     try:
         remotes = subprocess.check_output(['git', 'remote', '-v'], stderr=subprocess.STDOUT)
-        return b'arbdmodel.git' in remotes
+        return any(n in remotes for n in (b'mrCGModel.git', b'arbdmodel.git'))
     except:
-        return False   
+        return False
 
 def call_git_describe(abbrev):
     try:
@@ -94,7 +94,7 @@ def write_release_version(version):
 def get_version(abbrev=7):
     # Read in the version that's currently in RELEASE-VERSION.
 
-    
+
     release_version = read_release_version()
 
     if not check_git_repository():
@@ -139,7 +139,7 @@ def read_version_file(filename):
     with open(filename) as fh:
         version = fh.readlines()[0].strip()
     return version
-        
+
 
 try:
     version = read_version_file(_version_file)

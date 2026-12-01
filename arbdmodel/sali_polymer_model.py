@@ -7,7 +7,7 @@ import sys
 
 ## Local imports
 from . import ParticleType, PointParticle, Group
-from .logger import logger, get_resource_path    
+from .logger import logger, get_resource_path
 from .model import ArbdModel
 from .polymer import PolymerSection, PolymerGroup
 from .interactions import AbstractPotential, HarmonicBond, HarmonicBondedPotential
@@ -38,10 +38,10 @@ class SaliNonbonded(AbstractPotential):
         """ Constant force excluded volume """
         force = 10              # kcal_mol/AA
         radius = 6
-        
+
         u = np.zeros(r.shape)
         s = r < 2*radius
-        u[s] = (2*radius - r[s]) * force            
+        u[s] = (2*radius - r[s]) * force
         return u
 
 class SaliBeadsFromPolymer(Group):
@@ -71,16 +71,16 @@ class SaliBeadsFromPolymer(Group):
         if len(sequence) != polymer.num_monomers:
             raise ValueError("Length of sequence does not match length of polymer")
         Group.__init__(self, **kwargs)
-        
+
         self.num_beads = int(np.ceil(polymer.num_monomers / 20))
 
     def _clear_beads(self):
         ...
-        
+
     def _generate_beads(self):
         # beads = self.children
         nb = self.num_beads
-        
+
         for i in range(nb):
             # c = self.polymer.monomer_index_to_contour(i)
             c = float(i)/(nb-1) if nb > 1 else 0.5
@@ -90,7 +90,7 @@ class SaliBeadsFromPolymer(Group):
                                  resid = i+1)
             self.add(bead)
 
-        ## Two consecutive nts 
+        ## Two consecutive nts
         for i in range(len(self.children)-1):
             b1 = self.children[i]
             b2 = self.children[i+1]
@@ -110,13 +110,13 @@ class SaliModel(ArbdModel):
                  DEBUG=False,
                  **kwargs):
 
-        """ 
+        """
         [debye_length]: angstroms
         [damping_coefficient]: 1/ns (zeta/m, written to .bd as transDamping)
         """
 
         print("WARNING: diffusion coefficient arbitrarily set to 100 AA**2/ns in SaliModel")
-        
+
         kwargs['timestep'] = 1047e-6
         kwargs['cutoff'] = 18
 
@@ -137,7 +137,7 @@ class SaliModel(ArbdModel):
         """ Set up nonbonded interactions """
         nonbonded = SaliNonbonded()
         self.useNonbondedScheme( nonbonded, typeA=type_, typeB=type_ )
-                
+
         """ Generate beads """
         self.generate_beads()
 
