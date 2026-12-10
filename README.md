@@ -48,6 +48,9 @@ pip install -e ".[docs]"
 python gen_docs.py
 open docs/build/index.html
 ```
+## Tutorial
+
+Tutorial can be found at: [https://github.com/aksimentievlab/mrCGModel-Tutorial]
 
 ## Example: a coarse-grained ssDNA model
 
