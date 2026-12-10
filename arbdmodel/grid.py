@@ -585,8 +585,9 @@ def slab_potential_z(force_constant, center, dimensions, resolution, exponent=2)
 
   Note
   -----
-  The potential U at each point is calculated as:
-  U = (force_constant/exponent) * |z - center_z|^exponent
+  The potential U at each point is calculated as::
+
+    U = (force_constant/exponent) * |z - center_z|^exponent
   """
   try:
     resolution[0]

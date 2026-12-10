@@ -14,6 +14,7 @@ class ParametricProcessor:
     It can create various shapes such as spheres, capsules, and ellipsoids, compute their
     physical properties (mass, moment of inertia, etc.), and generate potential grids for use
     in ARBD simulations.
+
     Attributes:
         name (str): Base name for generated files
         mesh_size (float): Characteristic mesh element size
@@ -32,15 +33,6 @@ class ParametricProcessor:
         center_of_mass (array): Calculated center of mass
         inertia_tensor (array): Calculated inertia tensor
         principal_moments (array): Principal moments of inertia
-        
-    Methods:
-        calculate_properties(): Calculate physical properties analytically
-        create_potential_grid(): Generate a potential grid based on shape
-        _to_gmsh_units(): Convert from Angstroms to gmsh units
-        generate_sphere(): Generate a spherical mesh and properties
-        generate_capsule(): Generate a capsule mesh and properties
-        generate_ellipsoid(): Generate an ellipsoid mesh and properties
-        create_rigid_body_type(): Create a RigidBodyType from the shape
     """
     
     def __init__(self, name, mesh_size=0.5, unit_scale=1.0, density=1.0, work_dir=None, **kwargs):

@@ -194,12 +194,15 @@ class SimConf:
             The SimConf object whose properties may override the properties of 'self'.
         policy : str, optional
             The policy to use when combining properties. Options are:
+
             - 'override': Always use the value from 'other' if it's not None (default).
             - 'best': Use the more appropriate value based on property-specific rules:
-                - For 'timestep', 'output_period', 'decomp_period': uses the minimum value.
-                - For 'num_steps', 'cutoff', 'pairlist_distance': uses the maximum value.
-                - For 'integrator': prefers 'MD' over 'BD'.
-                - For other attributes: uses the value from 'other' with a warning.
+
+              - For 'timestep', 'output_period', 'decomp_period': uses the minimum value.
+              - For 'num_steps', 'cutoff', 'pairlist_distance': uses the maximum value.
+              - For 'integrator': prefers 'MD' over 'BD'.
+              - For other attributes: uses the value from 'other' with a warning.
+
         warn : bool, optional
             If True, log warnings when attribute values differ and policy='best' (default: False).
 

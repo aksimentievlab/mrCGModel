@@ -76,10 +76,6 @@ class Connection():
         A (Location): The first Location object in the connection.
         B (Location): The second Location object in the connection.
         type_ (str): The type of connection.
-        
-    Methods:
-        other(location): Returns the other Location object in the connection.
-        delete(): Deletes the connection.
     """
     
     def __init__(self, A, B, type_ = None):
@@ -116,15 +112,6 @@ class ConnectableElement():
         locations (list): A list of Location objects associated with this element. Alias for connection_locations.
         connection_locations (list): A list of Location objects associated with this element.
         connections (list): A list of Connection objects that this element is a part of.
-
-    Methods:
-        get_locations(type_=None, exclude=()): 
-            Returns locations of a specified type, excluding certain types.
-        get_location_at(contour_position, on_fwd_strand=True, new_type="crossover"):
-            Returns a location at a specific contour position and strand orientation, 
-            creating one if necessary.
-        get_connections_and_locations(connection_type=None, exclude=()):
-            Returns a list of [connection, location_in_self, location_in_other] for each connection.
 
     Note:
         - The class is designed to be subclassed.
@@ -540,9 +527,6 @@ class PolymerGroup():
     Attributes:
         polymers (list): A list of PolymerSection objects.
         grid_potentials (list): A list of grid potentials.
-        
-    Methods:
-        get_connections(type_=None, exclude=()): Find all connections in model, without double-counting.
     """
     
     def __init__(self, polymers=[],

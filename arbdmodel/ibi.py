@@ -32,11 +32,11 @@ class DegreeOfFreedom():
     """ Base class for representing a degree of freedom in the system.
 
     Concrete examples include the distance, angle, or dihedral angle,
- between nearby "bonded" interaction sites, or the distances between
- pairs of particle types (with exclusions!).
+    between nearby "bonded" interaction sites, or the distances between
+    pairs of particle types (with exclusions!).
 
     Derived classes should calculate a value for the DoF from particle
-  coordinates. """
+    coordinates. """
 
 
     def __init__(self,*particles):
@@ -360,25 +360,6 @@ class AbstractIBIpotential(AbstractPotential, metaclass=ABCMeta):
     ----------
     bins : numpy.ndarray
         Bin edges for the distribution.
-    potential : numpy.ndarray
-        Current potential values.
-
-    Methods
-    -------
-    potential(r)
-        Abstract method to calculate potential at distance r.
-    filename(types=None, iteration=None, smoothed=True)
-        Generate filename for the potential.
-    write_file()
-        Write the potential to a file.
-    get_target_distribution(universe=None, trajectory=None, recalculate=False)
-        Get or calculate the target distribution.
-    get_cg_distribution(universe, trajectory=None, box=None, recalculate=False)
-        Get or calculate the coarse-grained distribution.
-    read_cg_potential(iteration=None)
-        Read a potential from a file.
-    write_cg_potential(universe=None, scaling_factor=None, temperature=295, tol=None, clean_edges=True, box=None)
-        Calculate and save the potential based on distributions.
 
     Notes
     -----

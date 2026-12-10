@@ -1112,7 +1112,7 @@ class PointParticle(Transformable, Child):
 
     def __getattr__(self, name):
         """
-        First try to get attribute from the parent, then type_
+        First try to get attribute from the parent, then ``type_``
         
         Note that this data structure seems to be fragile, can result in stack overflow
         
@@ -1253,7 +1253,7 @@ class RigidBody(PointParticle):
 
     def __getattr__(self, name):
         """
-        First try to get attribute from the parent, then type_
+        First try to get attribute from the parent, then ``type_``
         
         Note that this data structure seems to be fragile, can result in stack overflow
         
@@ -1284,10 +1284,6 @@ class Group(Transformable, Parent, Child):
         isClone (bool): Flag indicating whether this group is a clone, defaults to False.
         remove_duplicate_bonded_terms (bool): Whether to remove duplicate bonded terms when
             combining children, defaults to False.
-            
-    Methods:
-        clone(): Creates a clone of this group.
-        duplicate(): Creates a deep copy of this group, preserving parent-child relationships.
     """
 
     def __init__(self, name=None, children = None, parent=None, 
@@ -1347,15 +1343,6 @@ class GroupSite:
         Identifier for the group site, default is None.
     restraints : list
         List of restraints applied to the group site.
-
-    Methods
-    -------
-    get_center()
-        Calculate the center position of the group by averaging particle positions.
-    add_restraint(restraint)
-        Add a restraint to the group site.
-    get_restraints()
-        Get all restraints associated with this group site as tuples of (site, restraint).
 
     Note
     -----

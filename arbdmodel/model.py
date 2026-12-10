@@ -44,12 +44,7 @@ class PdbModel(Transformable, Parent):
         List of rigid body objects in the model.
     cacheInvalid : bool
         Flag indicating whether cached data needs to be updated.
-        
-    Methods
-    -------
-    write_pdb(filename, beta_from_fixed=False)
-        Write the model structure to a PDB format file.
-        
+
     Examples
     --------
     >>> model = PdbModel(dimensions=[100, 100, 100])

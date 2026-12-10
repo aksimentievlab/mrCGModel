@@ -161,12 +161,6 @@ class KhNonbonded(AbstractPotential):
     max_force : float
         Maximum allowed force from this potential, set to 50
 
-    Methods
-    -------
-    potential(r, types)
-        Calculates the nonbonded potential energy between two atom types at distance r.
-        Combines electrostatic interactions with a modified Lennard-Jones potential.
-        
     References
     ----------
     Kim, Y. C., & Hummer, G. (2008). Coarse-grained models for simulations of 

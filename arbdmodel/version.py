@@ -32,7 +32,7 @@
 #
 #   include RELEASE-VERSION
 
-__all__ = ("get_version")
+__all__ = ["get_version"]
 
 from pathlib import Path
 import subprocess
